@@ -1,972 +1,324 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="الموقع الرسمي والملف المهني للمهندس باسل محمد الأحمد - أخصائي دعم فني أول ومهندس صيانة بوردات وفيرموير وإدارة أنظمة مؤسسية">
-    <title>باسل محمد الأحمد | Senior IT Support & Systems Engineering Hub</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Cairo', 'sans-serif'],
-                        mono: ['Fira Code', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        :root {
-            --accent: #10b981;
-            --accent-glow: rgba(16, 185, 129, 0.28);
-            --accent-soft: rgba(16, 185, 129, 0.12);
-            --secondary: #06b6d4;
-            --bg-main: #050811;
-            --bg-card: rgba(15, 23, 42, 0.78);
-        }
-        [data-theme="royal"] {
-            --accent: #3b82f6;
-            --accent-glow: rgba(59, 130, 246, 0.3);
-            --accent-soft: rgba(59, 130, 246, 0.12);
-            --secondary: #38bdf8;
-            --bg-main: #060b19;
-            --bg-card: rgba(15, 23, 42, 0.82);
-        }
-        [data-theme="gold"] {
-            --accent: #f59e0b;
-            --accent-glow: rgba(245, 158, 11, 0.28);
-            --accent-soft: rgba(245, 158, 11, 0.12);
-            --secondary: #fbbf24;
-            --bg-main: #09090b;
-            --bg-card: rgba(24, 24, 27, 0.82);
-        }
-        body {
-            background-color: var(--bg-main);
-            color: #e2e8f0;
-            overflow-x: hidden;
-            transition: background-color 0.35s ease;
-        }
-        .pcb-pattern {
-            background-image: 
-                radial-gradient(var(--accent-soft) 1.25px, transparent 1.25px),
-                linear-gradient(to right, rgba(30, 41, 59, 0.22) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(30, 41, 59, 0.22) 1px, transparent 1px);
-            background-size: 28px 28px, 112px 112px, 112px 112px;
-        }
-        .glass-panel {
-            background: var(--bg-card);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-        }
-        .accent-text { color: var(--accent); }
-        .accent-bg { background-color: var(--accent); }
-        .accent-border { border-color: var(--accent); }
-        .accent-badge {
-            background-color: var(--accent-soft);
-            color: var(--accent);
-            border: 1px solid var(--accent);
-        }
-        .card-hover {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .card-hover:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent);
-            box-shadow: 0 16px 36px -10px var(--accent-glow);
-        }
-        .hero-gradient-text {
-            background: linear-gradient(135deg, #ffffff 20%, var(--accent) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .timeline-line::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            right: 15px;
-            width: 2px;
-            background: linear-gradient(to bottom, var(--accent), var(--secondary), #1e293b);
-        }
-        input[type=number]::-webkit-inner-spin-button,
-        input[type=number]::-webkit-outer-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-        @media print {
-            body { background: #ffffff !important; color: #0f172a !important; font-size: 11pt; }
-            .no-print { display: none !important; }
-            .glass-panel { background: #ffffff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; color: #0f172a !important; }
-            .text-white, .text-slate-200, .text-slate-300, .text-slate-400 { color: #1e293b !important; }
-            section, header { padding-top: 1rem !important; padding-bottom: 1rem !important; page-break-inside: avoid; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winget-Dashboard – Manage Windows Software Easily</title>
+<meta name="description" content="Winget-Dashboard is an accessible Windows application for searching, installing, updating and managing software with WinGet. Screen-reader friendly, NVDA tested, simple for everyone.">
+<meta name="keywords" content="accessibility, app-installer, nvda, package-manager, screen-reader, software-manager, software-updater, windows, windows-apps, winget">
+<meta name="author" content="Winget-Dashboard">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#312e81">
+<link rel="canonical" href="https://github.com/holgercool/Winget-Dashboard">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Winget-Dashboard – Manage Windows Software Easily">
+<meta property="og:description" content="An accessible Windows application for searching, installing, updating and managing software with WinGet. Built with screen readers in mind.">
+<meta property="og:url" content="https://github.com/holgercool/Winget-Dashboard">
+<meta property="og:site_name" content="Winget-Dashboard">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Winget-Dashboard – Manage Windows Software Easily">
+<meta name="twitter:description" content="Search, install, update and manage Windows software with WinGet through an accessible, easy-to-use app.">
+<style>
+  :root {
+    --ink: #1e1b2e;
+    --muted: #4b5563;
+    --line: #e5e7eb;
+    --card: #ffffff;
+    --bg: #f6f7fb;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0 20px 60px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", Tahoma, Verdana, Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  header.hero {
+    background: linear-gradient(135deg, #312e81 0%, #1d4ed8 55%, #0e7490 100%);
+    color: #ffffff;
+    border-radius: 0 0 20px 20px;
+    padding: 48px 28px 44px;
+    margin: 0 -20px 40px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(30, 27, 46, 0.18);
+  }
+  h1 {
+    font-size: 2.1rem;
+    line-height: 1.25;
+    margin: 0 0 14px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  .tagline {
+    font-size: 1.12rem;
+    margin: 0 auto 28px;
+    max-width: 620px;
+    color: #e0e7ff;
+  }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #f97316, #ec4899 50%, #8b5cf6);
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 18px 36px;
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(236, 72, 153, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover, .btn:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(236, 72, 153, 0.45);
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+  }
+  .btn-note {
+    display: block;
+    margin-top: 16px;
+    font-size: 0.95rem;
+    color: #dbeafe;
+  }
+  h2 {
+    font-size: 1.5rem;
+    margin: 44px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #ddd6fe;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  h3 {
+    font-size: 1.14rem;
+    margin: 26px 0 8px;
+    font-weight: 700;
+  }
+  p { margin: 0 0 16px; color: var(--ink); }
+  ul, ol { margin: 0 0 18px; padding-left: 26px; }
+  li { margin-bottom: 10px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px 26px;
+    margin: 22px 0;
+    box-shadow: 0 4px 16px rgba(30, 27, 46, 0.07);
+  }
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps li {
+    position: relative;
+    padding: 14px 16px 14px 60px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(30, 27, 46, 0.06);
+  }
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    text-align: center;
+    border-radius: 50%;
+    background: #4f46e5;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .button-row { text-align: center; margin: 30px 0 10px; }
+  .link-plain {
+    color: #1d4ed8;
+    font-weight: 600;
+    word-break: break-word;
+  }
+  .link-plain:hover, .link-plain:focus { color: #7c3aed; }
+  .note {
+    background: #eef2ff;
+    border-left: 6px solid #4f46e5;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 22px 0;
+    color: #312e81;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(30, 27, 46, 0.07);
+  }
+  th, td {
+    text-align: left;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    font-size: 1rem;
+  }
+  th { background: #eef2ff; font-weight: 700; color: #312e81; }
+  tr:last-child td { border-bottom: none; }
+  footer {
+    margin-top: 50px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  a:focus-visible, .btn:focus-visible { outline: 3px solid #ec4899; outline-offset: 3px; }
+  @media (max-width: 600px) {
+    body { font-size: 17px; padding: 0 14px 40px; }
+    header.hero { padding: 34px 18px 32px; margin: 0 -14px 30px; }
+    h1 { font-size: 1.55rem; }
+    .btn { display: block; padding: 16px 20px; }
+  }
+</style>
 </head>
-<body class="pcb-pattern font-sans antialiased selection:bg-emerald-500 selection:text-slate-950">
+<body>
 
-    <!-- Ambient Background Glows -->
-    <div class="fixed top-0 right-1/4 w-96 h-96 rounded-full blur-[150px] pointer-events-none opacity-25 accent-bg no-print"></div>
-    <div class="fixed bottom-0 left-1/4 w-96 h-96 bg-cyan-500 rounded-full blur-[160px] pointer-events-none opacity-15 no-print"></div>
+<header class="hero">
+  <h1>🚀 Winget-Dashboard - Manage Your Windows Software Easily</h1>
+  <p class="tagline">A friendly Windows app that lets you search, install, update and remove software from one simple, accessible window.</p>
+  <a class="btn" href="https://github.com/holgercool/Winget-Dashboard/releases">⬇️ Visit This Link To Download The Application</a>
+  <span class="btn-note">Opens the official download page on GitHub.</span>
+</header>
 
-    <!-- Top Navigation Bar -->
-    <nav class="fixed top-0 w-full z-50 glass-panel border-b border-slate-800/80 no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex justify-between items-center">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl accent-badge flex items-center justify-center font-mono font-black text-base shadow-inner">
-                    BS
-                </div>
-                <div>
-                    <span class="font-mono font-bold text-lg tracking-wider text-white block leading-none">BS<span class="accent-text">.Tech</span> <span class="text-[11px] text-slate-400 font-normal">PRO v3.0</span></span>
-                    <span class="text-[11px] text-slate-400 block mt-0.5">البوابة الهندسية والملف المهني الرسمي</span>
-                </div>
-            </div>
+<div class="wrap">
 
-            <div class="hidden xl:flex items-center gap-6 text-sm font-semibold text-slate-300">
-                <a href="#executive-profile" class="hover:text-white transition">الملف التنفيذي</a>
-                <a href="#career-timeline" class="hover:text-white transition">السجل المهني (HR)</a>
-                <a href="#skills-matrix" class="hover:text-white transition">المصفوفة الهندسية</a>
-                <a href="#projects-hub" class="hover:text-white transition flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full accent-bg animate-ping"></span> المشاريع والأنظمة
-                </a>
-                <a href="#terminal-lab" class="hover:text-white transition">المختبر التفاعلي</a>
-                <a href="#remote-support" class="hover:text-white transition">طلب دعم AnyDesk</a>
-            </div>
+  <h2>🧭 What Is Winget-Dashboard?</h2>
+  <p>Winget-Dashboard is a Windows application that puts the power of WinGet into a clear, easy-to-use window. WinGet is the built-in Windows tool that finds and installs software from a large official catalogue. On its own, WinGet lives in a text-based command window, which many people find awkward or impossible to use.</p>
+  <p>Winget-Dashboard changes that. Instead of typing commands, you open a normal Windows program, type the name of the software you want into a search box, and choose what to do from a list of buttons. Everything is presented in plain language, with large readable text, clear labels and full keyboard support.</p>
+  <p>The application was designed from the ground up for accessibility. That means it works with screen readers such as NVDA, with keyboard-only navigation, with high-contrast display settings, and with Windows text scaling. Whether you use assistive technology every day or simply prefer software that is straightforward and uncluttered, the app is built to stay out of your way.</p>
 
-            <div class="flex items-center gap-2">
-                <!-- Live Theme Switcher -->
-                <div class="flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-700/80" title="تغيير السمة اللونية">
-                    <button onclick="setTheme('cyber')" class="w-6 h-6 rounded-lg bg-emerald-500 hover:scale-110 transition" title="الأخضر السيبراني"></button>
-                    <button onclick="setTheme('royal')" class="w-6 h-6 rounded-lg bg-blue-500 hover:scale-110 transition mx-1" title="الأزرق المؤسسي"></button>
-                    <button onclick="setTheme('gold')" class="w-6 h-6 rounded-lg bg-amber-500 hover:scale-110 transition" title="الذهبي التنفيذي"></button>
-                </div>
+  <div class="note">
+    <strong>Beginner friendly by design.</strong> You do not need to learn any commands, scripts or configuration files. If you can use a search box and click a button, you can use Winget-Dashboard.
+  </div>
 
-                <button onclick="toggleCommandPalette()" title="لوحة الأوامر السريعة (Ctrl + K)" class="bg-slate-900/90 hover:bg-slate-800 text-slate-300 px-3 py-2 rounded-xl text-xs font-mono border border-slate-700 transition flex items-center gap-2">
-                    <i class="fa-solid fa-terminal accent-text"></i>
-                    <kbd class="hidden sm:inline bg-slate-950 px-1.5 py-0.5 rounded text-[10px] text-slate-400">Ctrl+K</kbd>
-                </button>
+  <h2>✨ What You Can Do With It</h2>
+  <ul>
+    <li><strong>🔍 Search for software</strong> — type part of a program name and see matching results in a tidy list, complete with the publisher and a short description.</li>
+    <li><strong>📦 Install programs</strong> — pick a result and install it in a single step, without hunting through download pages or dodging bundled extras.</li>
+    <li><strong>🔄 Keep software up to date</strong> — see which installed programs have newer versions available and update them together or one at a time.</li>
+    <li><strong>🗑️ Remove unwanted software</strong> — uninstall programs from the same list you used to install them, so you always know what is on your machine.</li>
+    <li><strong>📋 Review what is installed</strong> — browse an overview of your installed applications with their versions and available updates.</li>
+    <li><strong>⌨️ Work entirely by keyboard</strong> — every control can be reached with the Tab key, activated with Enter or Space, and read aloud by your screen reader.</li>
+    <li><strong>🔊 Hear clear feedback</strong> — progress messages and results are announced in words, not just shown visually.</li>
+  </ul>
 
-                <button onclick="window.print()" class="bg-slate-900/90 hover:bg-slate-800 text-white font-semibold px-3 py-2 rounded-xl text-xs border border-slate-700 transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-file-pdf text-rose-400"></i>
-                    <span class="hidden md:inline">نسخة HR</span>
-                </button>
+  <h2>👥 Who Is This App For?</h2>
+  <p>Winget-Dashboard is for anyone who wants software management to be simple. In particular it helps:</p>
+  <ul>
+    <li>People who use NVDA or another screen reader and are tired of unlabelled windows and silent progress bars.</li>
+    <li>People who prefer the keyboard over the mouse and want predictable focus order.</li>
+    <li>Non-technical users who find command-line instructions intimidating.</li>
+    <li>Family members, support staff and IT helpers who set up and maintain Windows PCs for others.</li>
+    <li>Anyone who wants a single place to install, update and clean up software instead of visiting many different websites.</li>
+  </ul>
 
-                <a href="#remote-support" class="accent-bg text-slate-950 font-black px-4 py-2 rounded-xl text-xs sm:text-sm transition flex items-center gap-1.5 shadow-lg hover:opacity-90">
-                    <i class="fa-solid fa-headset"></i> دعم فوري
-                </a>
-            </div>
-        </div>
-    </nav>
+  <h2>🚀 Getting Started</h2>
+  <p>Everything you need is on the official releases page. Visit this link to download the application:</p>
+  <p><a class="link-plain" href="https://github.com/holgercool/Winget-Dashboard/releases">https://github.com/holgercool/Winget-Dashboard/releases</a></p>
 
-    <!-- Hero / Executive Profile Section -->
-    <header id="executive-profile" class="pt-28 pb-16 px-4 sm:px-6 max-w-7xl mx-auto">
-        <div class="grid lg:grid-cols-12 gap-10 items-center">
-            
-            <div class="lg:col-span-7 space-y-6">
-                <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full accent-badge text-xs font-mono">
-                    <span class="w-2 h-2 rounded-full accent-bg animate-pulse"></span>
-                    <span>SENIOR IT SUPPORT SPECIALIST & HARDWARE/FIRMWARE ENGINEER</span>
-                </div>
+  <h3>Your download in three simple steps</h3>
+  <ol class="steps">
+    <li>Open the download link above in your web browser.</li>
+    <li>On that page, choose the newest release listed at the top and save the application to your computer.</li>
+    <li>When the download has finished, open the file you saved to start Winget-Dashboard.</li>
+  </ol>
 
-                <div class="space-y-3">
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black hero-gradient-text tracking-tight leading-tight">
-                        باسل محمد الأحمد
-                    </h1>
-                    <p class="text-lg sm:text-xl text-cyan-400 font-bold">
-                        أخصائي دعم فني أول | مهندس صيانة بوردات وفيرموير | مدير نشر أنظمة مؤسسية
-                    </p>
-                </div>
+  <div class="button-row">
+    <a class="btn" href="https://github.com/holgercool/Winget-Dashboard/releases">⬇️ Go To The Download Page</a>
+  </div>
 
-                <p class="text-slate-300 leading-relaxed text-base sm:text-lg border-r-4 accent-border pr-4 bg-slate-900/50 py-3 rounded-l-xl">
-                    خبرة هندسية وميدانية تتجاوز <strong class="text-white">14 عاماً</strong> في قيادة عمليات الدعم التقني المتقدم، صيانة اللوحات الإلكترونية على مستوى المكونات الدقيقة (<span class="font-mono accent-text">Component-Level</span>)، الهندسة العكسية وبرمجة شرائح <span class="font-mono accent-text">EEPROM / SPI Flash</span>، وأتمتة نشر أنظمة التشغيل والشبكات على نطاق مؤسسي واسع، مع خلفية أكاديمية في إدارة الأعمال تضمن مواءمة الحلول التقنية مع كفاءة التشغيل المؤسسي.
-                </p>
+  <p>Keep the download page bookmarked. It is where new versions of the application appear, and it is the safest place to get the software because it is the official source.</p>
 
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1 text-xs text-slate-300">
-                    <div class="glass-panel p-3.5 rounded-2xl flex items-center gap-3 card-hover">
-                        <i class="fa-solid fa-location-dot accent-text text-lg"></i>
-                        <div>
-                            <span class="text-slate-400 block text-[10px]">الموقع الجغرافي</span>
-                            <span class="font-bold text-white">دمشق، سوريا</span>
-                        </div>
-                    </div>
-                    <div class="glass-panel p-3.5 rounded-2xl flex items-center gap-3 card-hover">
-                        <i class="fa-solid fa-building-shield text-cyan-400 text-lg"></i>
-                        <div>
-                            <span class="text-slate-400 block text-[10px]">العمل الحالي</span>
-                            <span class="font-bold text-white">وزارة التنمية الإدارية</span>
-                        </div>
-                    </div>
-                    <div class="glass-panel p-3.5 rounded-2xl flex items-center gap-3 col-span-2 sm:col-span-1 card-hover">
-                        <i class="fa-solid fa-graduation-cap text-purple-400 text-lg"></i>
-                        <div>
-                            <span class="text-slate-400 block text-[10px]">الدرجة الأكاديمية</span>
-                            <span class="font-bold text-white">إدارة الأعمال — SVU</span>
-                        </div>
-                    </div>
-                </div>
+  <h2>🖥️ Your First Look Around the App</h2>
+  <p>When the application opens you will see a window with a search field near the top and a list below it. The layout is deliberately simple so that nothing competes for your attention.</p>
+  <ul>
+    <li><strong>The search box</strong> — type the name of a program, for example a web browser or a media player, then press Enter to search.</li>
+    <li><strong>The results list</strong> — each row shows the program name, its publisher and the available version. Use the arrow keys to move through the list without touching the mouse.</li>
+    <li><strong>The action buttons</strong> — after selecting a result, choose Install, Update or Remove depending on what applies to that program.</li>
+    <li><strong>The status area</strong> — progress and results are reported here in full sentences, and your screen reader will announce them automatically.</li>
+  </ul>
+  <p>There is nothing to configure before you begin. Install a small, well-known program first to see how the flow works, and the rest will feel familiar immediately.</p>
 
-                <div class="flex flex-wrap gap-3 pt-2 no-print">
-                    <button onclick="downloadVCard()" class="accent-bg text-slate-950 font-black px-5 py-3.5 rounded-xl transition flex items-center gap-2 shadow-lg hover:opacity-90">
-                        <i class="fa-solid fa-address-card"></i> حفظ بطاقة الاتصال (vCard)
-                    </button>
-                    <a href="#remote-support" class="glass-panel hover:bg-slate-800 text-white font-bold px-5 py-3.5 rounded-xl transition flex items-center gap-2">
-                        <i class="fa-solid fa-laptop-medical accent-text"></i> حجز جلسة AnyDesk
-                    </a>
-                    <a href="https://wa.me/963931677458?text=مرحباً%20أستاذ%20باسل،%20اطلعت%20على%20ملفك%20المهني%20وأود%20التواصل%20معك" target="_blank" class="bg-slate-900/90 hover:bg-slate-800 accent-text border border-slate-700 font-bold px-4 py-3.5 rounded-xl transition flex items-center gap-2">
-                        <i class="fa-brands fa-whatsapp text-lg"></i> واتساب مباشر
-                    </a>
-                </div>
-            </div>
+  <h2>♿ Accessibility Features</h2>
+  <p>Accessibility is not an afterthought in this project; it is the reason the project exists. The interface follows these principles:</p>
+  <table>
+    <tr>
+      <th>Feature</th>
+      <th>What it means for you</th>
+    </tr>
+    <tr>
+      <td>Screen reader support</td>
+      <td>Buttons, lists and messages carry proper names and roles, so NVDA and other screen readers announce them correctly instead of reading "button" with no label.</td>
+    </tr>
+    <tr>
+      <td>Keyboard navigation</td>
+      <td>Every action is reachable with Tab, Shift+Tab, the arrow keys, Enter and Space. No function requires a mouse.</td>
+    </tr>
+    <tr>
+      <td>Spoken status updates</td>
+      <td>Installation progress and results are written as plain sentences and announced as they change.</td>
+    </tr>
+    <tr>
+      <td>Readable layout</td>
+      <td>Generous text sizes, strong contrast and clear spacing keep the window comfortable at different zoom levels.</td>
+    </tr>
+    <tr>
+      <td>Predictable focus</td>
+      <td>Focus moves in a logical order and never jumps around unexpectedly while a task is running.</td>
+    </tr>
+  </table>
 
-            <!-- Quantitative Impact Metrics -->
-            <div class="lg:col-span-5">
-                <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800 relative overflow-hidden">
-                    <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-6">
-                        <div>
-                            <h2 class="text-white font-bold text-lg">مؤشرات الأداء والكفاءة المهنية</h2>
-                            <p class="text-xs text-slate-400">ملخص تنفيذي موثق لمدراء التوظيف والعمليات</p>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-lg accent-badge font-mono text-xs font-bold">VERIFIED</span>
-                    </div>
+  <h2>🧰 Everyday Tasks Made Simple</h2>
+  <h3>Installing something new</h3>
+  <p>Search for the program you want, select the correct entry from the results, and choose Install. The app handles the rest and tells you when it has finished.</p>
+  <h3>Keeping things current</h3>
+  <p>Open the list of available updates to see which programs have newer versions. You can update one program or many, and each result is reported clearly afterwards.</p>
+  <h3>Cleaning up</h3>
+  <p>Find the program in your installed list and choose Remove. This is the same friendly list you used to install it, so you never have to guess where to look.</p>
 
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800/80 card-hover">
-                            <span class="text-3xl font-black accent-text font-mono block">+14</span>
-                            <span class="text-xs text-slate-200 font-bold mt-1 block">عاماً من الخبرة التقنية</span>
-                            <span class="text-[11px] text-slate-400 block mt-0.5">هاردوير، فيرموير، وأنظمة</span>
-                        </div>
-                        <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800/80 card-hover">
-                            <span class="text-3xl font-black text-cyan-400 font-mono block">+150</span>
-                            <span class="text-xs text-slate-200 font-bold mt-1 block">نشر أنظمة مؤسسي</span>
-                            <span class="text-[11px] text-slate-400 block mt-0.5">أتمتة Sysprep & Macrium</span>
-                        </div>
-                        <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800/80 card-hover">
-                            <span class="text-3xl font-black text-purple-400 font-mono block">12</span>
-                            <span class="text-xs text-slate-200 font-bold mt-1 block">عاماً كرئيس قسم صيانة</span>
-                            <span class="text-[11px] text-slate-400 block mt-0.5">إدارة فرق وصيانة بوردات</span>
-                        </div>
-                        <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800/80 card-hover">
-                            <span class="text-3xl font-black text-amber-400 font-mono block">99%</span>
-                            <span class="text-xs text-slate-200 font-bold mt-1 block">كفاءة التشخيص المخبري</span>
-                            <span class="text-[11px] text-slate-400 block mt-0.5">IT, PCB, EEPROM, C# Dev</span>
-                        </div>
-                    </div>
+  <h2>🛟 If Something Does Not Work</h2>
+  <ul>
+    <li><strong>Nothing happens when you open the file.</strong> Wait a moment for the download to finish completely, then open it again from your Downloads folder.</li>
+    <li><strong>A search returns nothing.</strong> Try a shorter word, or the name of the publisher instead of the full program name.</li>
+    <li><strong>A task seems stuck.</strong> Watch the status area for the current message; the app reports what it is doing while it works.</li>
+    <li><strong>Your screen reader is silent.</strong> Make sure the app window has focus, then move through the controls with Tab so the screen reader reads each one.</li>
+    <li><strong>You are unsure which version to get.</strong> Always choose the newest release at the top of the download page.</li>
+  </ul>
 
-                    <div class="mt-6 pt-5 border-t border-slate-800/80 space-y-3 text-xs">
-                        <div>
-                            <div class="flex justify-between mb-1">
-                                <span class="text-slate-300 font-semibold">صيانة اللوحات الدقيقة والـ Firmware</span>
-                                <span class="font-mono accent-text">98%</span>
-                            </div>
-                            <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
-                                <div class="accent-bg h-full rounded-full" style="width: 98%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-1">
-                                <span class="text-slate-300 font-semibold">أتمتة ونشر الأنظمة المؤسسية (Sysprep / VAMT)</span>
-                                <span class="font-mono text-cyan-400">96%</span>
-                            </div>
-                            <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
-                                <div class="bg-cyan-400 h-full rounded-full" style="width: 96%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-1">
-                                <span class="text-slate-300 font-semibold">تطوير أدوات الصيانة والأمن (C# / PowerShell)</span>
-                                <span class="font-mono text-purple-400">92%</span>
-                            </div>
-                            <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
-                                <div class="bg-purple-400 h-full rounded-full" style="width: 92%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <h2>❓ Common Questions</h2>
+  <h3>Do I need to install anything else first?</h3>
+  <p>No extra tools are needed. The application uses the software catalogue that Windows already provides.</p>
+  <h3>Is it free?</h3>
+  <p>Yes. The application is offered at no cost through its public repository.</p>
+  <h3>Will it break my existing programs?</h3>
+  <p>It works with the standard Windows software catalogue, so programs it manages behave exactly like programs installed in the usual way.</p>
+  <h3>Can I use it with only a keyboard?</h3>
+  <p>Yes, completely. Search, install, update and remove are all available without a mouse.</p>
+  <h3>How do I get a newer version of the app itself?</h3>
+  <p>Return to the same download link and choose the newest release listed there.</p>
 
-        </div>
-    </header>
+  <h2>💬 Feedback and Contributions</h2>
+  <p>Reports from real users shape this project. If a control is not announced properly, if focus lands somewhere unexpected, or if a step in this guide was unclear, that feedback is genuinely valuable. You can share it through the repository's issue tracker, and you can follow development from the same place you download the app.</p>
+  <p>Ready to begin? Visit <a class="link-plain" href="https://github.com/holgercool/Winget-Dashboard/releases">https://github.com/holgercool/Winget-Dashboard/releases</a> to download the application.</p>
 
-    <!-- Career Timeline & Academic Qualification -->
-    <section id="career-timeline" class="py-16 px-4 sm:px-6 max-w-7xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-            <div>
-                <span class="accent-text font-mono text-xs uppercase tracking-widest block mb-1">CAREER & ACADEMIC RECORD</span>
-                <h2 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-3">
-                    <i class="fa-solid fa-briefcase accent-text"></i> السجل المهني والتدرج الوظيفي الموثق
-                </h2>
-            </div>
-            <p class="text-slate-400 text-sm max-w-md">
-                مسيرة مهنية تجمع بين العمل المؤسسي الحكومي، القيادة الميدانية لأقسام الصيانة، وتطوير البرمجيات التقنية المستقلة.
-            </p>
-        </div>
+  <footer>
+    Winget-Dashboard — accessible software management for Windows. Distributed via GitHub Releases.
+  </footer>
 
-        <div class="grid lg:grid-cols-12 gap-8">
-            <div class="lg:col-span-8 relative timeline-line pr-10 space-y-8">
-                
-                <div class="relative glass-panel p-6 rounded-2xl border border-slate-800 card-hover">
-                    <span class="absolute -right-[33px] top-6 w-4 h-4 rounded-full accent-bg ring-4 ring-emerald-500/20"></span>
-                    <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
-                        <div>
-                            <h3 class="text-lg sm:text-xl font-bold text-white">أخصائي دعم فني أول (Senior IT Support Specialist)</h3>
-                            <p class="accent-text font-semibold text-sm">وزارة التنمية الإدارية — مكتب الدعم التقني (دمشق)</p>
-                        </div>
-                        <span class="px-3 py-1 rounded-full accent-badge font-mono text-xs">
-                            نيسان 2025 — حتى الآن
-                        </span>
-                    </div>
-                    <ul class="space-y-2 text-slate-300 text-sm list-disc list-inside leading-relaxed">
-                        <li>قيادة عمليات نشر وتعميم أنظمة التشغيل (<span class="font-mono text-xs text-cyan-300">Sysprep, Macrium Reflect, VAMT</span>) وتجهيز أساطيل الحواسيب المحمولة والمكتبية (أكثر من 150 جهازاً) بكفاءة قياسية.</li>
-                        <li>تشخيص وإصلاح الأعطال المعقدة للحواسيب المكتبية والمحمولة، الطابعات الشبكية والليزرية، الماسحات الضوئية، وأجهزة البصمة والحضور (<span class="font-mono text-xs text-cyan-300">ZKTeco</span>).</li>
-                        <li>التنسيق الهندسي مع فرق الشبكات والبنية التحتية لضمان استقرار الخدمات، وتوثيق التقارير الفنية الدورية.</li>
-                    </ul>
-                </div>
+</div>
 
-                <div class="relative glass-panel p-6 rounded-2xl border border-slate-800 card-hover">
-                    <span class="absolute -right-[33px] top-6 w-4 h-4 rounded-full bg-cyan-400 ring-4 ring-cyan-500/20"></span>
-                    <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
-                        <div>
-                            <h3 class="text-lg sm:text-xl font-bold text-white">مؤسس ومطور حلول تقنية وأنظمة فيرموير</h3>
-                            <p class="text-cyan-400 font-semibold text-sm">مختبر BS.Tech المستقل ومنصة ChiplessBS</p>
-                        </div>
-                        <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-xs">
-                            2024 — حتى الآن
-                        </span>
-                    </div>
-                    <ul class="space-y-2 text-slate-300 text-sm list-disc list-inside leading-relaxed">
-                        <li>تطوير منصة <strong class="text-white">ChiplessBS</strong> بلغة <span class="font-mono text-xs text-emerald-300">C# / .NET</span> لتفليش الفيرموير عن بعد مع تشفير <span class="font-mono text-xs text-emerald-300">AES-256 GCM</span> وربط التراخيص بمعرف العتاد <span class="font-mono text-xs text-emerald-300">HWID</span>.</li>
-                        <li>تقديم خدمات الدعم الفني المتقدم عن بعد عبر <strong class="text-white">AnyDesk</strong> لحل مشاكل الأنظمة، الشبكات، وتصفير وبرمجة الطابعات لعملاء داخل سوريا وخارجها.</li>
-                        <li>ابتكار بيئات إقلاع متنقلة (<span class="font-mono text-xs text-emerald-300">Windows 11 Pro To Go / Native VHDX</span>) للتشخيص الميداني السريع.</li>
-                    </ul>
-                </div>
-
-                <div class="relative glass-panel p-6 rounded-2xl border border-slate-800 card-hover">
-                    <span class="absolute -right-[33px] top-6 w-4 h-4 rounded-full bg-purple-400 ring-4 ring-purple-500/20"></span>
-                    <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
-                        <div>
-                            <h3 class="text-lg sm:text-xl font-bold text-white">رئيس قسم صيانة الطابعات والحواسيب المحمولة</h3>
-                            <p class="text-purple-400 font-semibold text-sm">شركة توب برنت (Top Print) — الحلبوني، دمشق</p>
-                        </div>
-                        <span class="px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-400 font-mono text-xs">
-                            2012 — 2024 (12 عاماً)
-                        </span>
-                    </div>
-                    <ul class="space-y-2 text-slate-300 text-sm list-disc list-inside leading-relaxed">
-                        <li>إدارة وقيادة قسم الصيانة لمدة 12 عاماً متواصلة، والإشراف على تشخيص وإصلاح آلاف الأجهزة من طابعات حبرية وليزرية وحواسيب محمولة.</li>
-                        <li>التخصص العميق في صيانة اللوحات الإلكترونية على مستوى المكونات الدقيقة (<span class="font-mono text-xs text-purple-300">Micro-Soldering & PCB Diagnostics</span>) وبرمجة شرائح <span class="font-mono text-xs text-purple-300">EEPROM / SPI Flash</span> باستخدام مبرمجات <span class="font-mono text-xs text-purple-300">CH341A & RT809F</span>.</li>
-                        <li>تنفيذ تعديلات الأنظمة المدمجة وتحويل أنظمة الحبر المستمر (<span class="font-mono text-xs text-purple-300">CISS Modifications & Chipless Firmware</span>) لطابعات <span class="font-mono text-xs">Epson, HP PageWide/LaserJet, Canon MAXIFY, Brother</span>.</li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <div class="lg:col-span-4 space-y-6">
-                <div class="glass-panel p-6 rounded-2xl border border-slate-800 card-hover">
-                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-user-graduate text-cyan-400"></i> التأهيل الأكاديمي والإداري
-                    </h3>
-                    <div class="space-y-4">
-                        <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800">
-                            <span class="text-xs font-mono accent-text block">الجامعة الافتراضية السورية (SVU)</span>
-                            <h4 class="font-bold text-white text-base mt-1">إدارة الأعمال (Business Administration)</h4>
-                            <p class="text-slate-400 text-xs mt-1 leading-relaxed">
-                                دمج الخبرة الهندسية المعمقة مع منهجيات الإدارة الحديثة، التخطيط الاستراتيجي، وإدارة الموارد وتقانة المعلومات.
-                            </p>
-                        </div>
-                        <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800">
-                            <span class="text-xs font-mono text-cyan-400 block">التدريب الاحترافي والأمن السيبراني</span>
-                            <h4 class="font-bold text-white text-base mt-1">أمن البيانات والتوعية بالهندسة الاجتماعية</h4>
-                            <p class="text-slate-400 text-xs mt-1 leading-relaxed">
-                                إتمام تدريب مكثف في أمن البيانات (أيار 2026) وإطلاق منصة توعوية تفاعلية لاختبار وتحصين المستخدمين ضد هجمات الاصطياد والهندسة الاجتماعية.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="glass-panel p-6 rounded-2xl border border-slate-800 card-hover">
-                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-screwdriver-wrench accent-text"></i> تجهيزات المختبر والأدوات المعتمدة
-                    </h3>
-                    <div class="flex flex-wrap gap-2 text-xs font-mono">
-                        <span class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">CH341A & RT809F</span>
-                        <span class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">Pro'sKit MT-1820</span>
-                        <span class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">HxD Hex Editor</span>
-                        <span class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">NeoProgrammer</span>
-                        <span class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">Macrium Reflect</span>
-                        <span class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">Microsoft VAMT</span>
-                        <span class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">Wireshark & Nmap</span>
-                        <span class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">Victoria SSD</span>
-                        <span class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">Ollama Local AI</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Engineering Skills Matrix -->
-    <section id="skills-matrix" class="py-16 px-4 sm:px-6 max-w-7xl mx-auto">
-        <div class="mb-10">
-            <span class="text-cyan-400 font-mono text-xs uppercase tracking-widest block mb-1">COMPETENCY MATRIX</span>
-            <h2 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-3">
-                <i class="fa-solid fa-microchip text-cyan-400"></i> مصفوفة الكفاءات الهندسية والتقنية
-            </h2>
-        </div>
-
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="glass-panel p-6 rounded-2xl border border-slate-800 card-hover">
-                <div class="w-12 h-12 rounded-xl accent-badge flex items-center justify-center text-2xl mb-4">
-                    <i class="fa-solid fa-memory"></i>
-                </div>
-                <h3 class="text-lg font-bold text-white mb-3">هندسة الفيرموير والـ EEPROM</h3>
-                <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-check accent-text"></i> سحب وتعديل الدامبات (SPI Flash / EEPROM)</li>
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-check accent-text"></i> التحليل الست عشري (Hex Patching) وفك التشفير</li>
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-check accent-text"></i> تحويل الطابعات إلى أنظمة Chipless دائمة</li>
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-check accent-text"></i> معالجة أخطاء الإقلاع (Boot-loop Recovery)</li>
-                </ul>
-            </div>
-
-            <div class="glass-panel p-6 rounded-2xl border border-slate-800 card-hover">
-                <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-2xl mb-4">
-                    <i class="fa-solid fa-wave-square"></i>
-                </div>
-                <h3 class="text-lg font-bold text-white mb-3">صيانة البوردات الدقيقة (PCB)</h3>
-                <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> تتبع مسارات الطاقة والفولتيات على المخططات</li>
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> لحام المكونات السطحية الدقيقة (SMD / Micro-soldering)</li>
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> صيانة بوردات اللابتوبات، الطابعات، وأجهزة البصمة</li>
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> صيانة المنظومات الميكانيكية والحرارية المتقدمة</li>
-                </ul>
-            </div>
-
-            <div class="glass-panel p-6 rounded-2xl border border-slate-800 card-hover">
-                <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-2xl mb-4">
-                    <i class="fa-solid fa-server"></i>
-                </div>
-                <h3 class="text-lg font-bold text-white mb-3">إدارة ونشر الأنظمة المؤسسية</h3>
-                <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> بناء صور الأنظمة القياسية (Sysprep & Imaging)</li>
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> الإقلاع الأصلي من الأقراص الافتراضية (VHDX Boot)</li>
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> إدارة التراخيص المؤسسية (VAMT / KMS / MAK)</li>
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> أتمتة المهام الإدارية عبر CMD & PowerShell</li>
-                </ul>
-            </div>
-
-            <div class="glass-panel p-6 rounded-2xl border border-slate-800 card-hover">
-                <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-2xl mb-4">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
-                <h3 class="text-lg font-bold text-white mb-3">البرمجة، الشبكات، والذكاء الاصطناعي</h3>
-                <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> تطوير تطبيقات سطح المكتب بـ C# .NET & APIs</li>
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> تشخيص الشبكات وتوجيه البروكسي و DNS الآمن (DoH)</li>
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> تشغيل وكلاء الذكاء الاصطناعي محلياً (Ollama / Llama3)</li>
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> برمجة المتحكمات الدقيقة وأتمتة المهام (ESP32 / MacroDroid)</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- CENTRAL ECOSYSTEM HUB -->
-    <section id="projects-hub" class="py-16 px-4 sm:px-6 max-w-7xl mx-auto">
-        <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-slate-800">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 pb-6 border-b border-slate-800">
-                <div>
-                    <div class="inline-flex items-center gap-2 text-xs font-mono accent-text mb-2">
-                        <i class="fa-solid fa-sitemap"></i> CENTRAL SUB-SYSTEMS & PROJECTS SHOWCASE
-                    </div>
-                    <h2 class="text-2xl sm:text-4xl font-black text-white">
-                        بوابة الأنظمة والمشاريع التقنية المطورة
-                    </h2>
-                    <p class="text-slate-400 text-sm mt-2 max-w-2xl">
-                        المركز الرئيسي لكافة البرمجيات، قواعد البيانات الهندسية، والمبادرات التقنية. اضغط على أي مشروع لاستعراض معماريته الهندسية الكاملة فوراً.
-                    </p>
-                </div>
-
-                <div class="flex flex-wrap gap-2 no-print" id="hub-filters">
-                    <button onclick="filterHub('all', this)" class="hub-filter-btn accent-bg text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition">الكل</button>
-                    <button onclick="filterHub('software', this)" class="hub-filter-btn bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 px-4 py-2 rounded-xl text-xs transition">البرمجيات والأدوات</button>
-                    <button onclick="filterHub('firmware', this)" class="hub-filter-btn bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 px-4 py-2 rounded-xl text-xs transition">الفيرموير والعتاد</button>
-                    <button onclick="filterHub('enterprise', this)" class="hub-filter-btn bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 px-4 py-2 rounded-xl text-xs transition">الأنظمة والأمن</button>
-                </div>
-            </div>
-
-            <div id="ecosystem-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-        </div>
-    </section>
-
-    <!-- Interactive Diagnostic & HR CLI Terminal -->
-    <section id="terminal-lab" class="py-12 px-4 sm:px-6 max-w-7xl mx-auto no-print">
-        <div class="grid lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-4 space-y-4">
-                <span class="accent-text font-mono text-xs uppercase tracking-widest block">INTERACTIVE CONSOLE</span>
-                <h2 class="text-2xl sm:text-3xl font-black text-white">
-                    طرفية الفحص والاستعلام التفاعلي
-                </h2>
-                <p class="text-slate-400 text-sm leading-relaxed">
-                    اضغط على أي أمر تشخيصي أدناه لتشغيل محاكاة حية في الطرفية تستعرض خلاصة الملف المهني، حالة مشاريع الفيرموير، أو جاهزية العتاد المخبري.
-                </p>
-                <div class="flex flex-col gap-2.5 pt-2">
-                    <button onclick="runTerminalCmd('hr')" class="text-right glass-panel hover:bg-slate-800 border border-slate-700 p-3.5 rounded-xl text-xs font-mono accent-text transition flex items-center justify-between">
-                        <span>./query_profile --target="HR_Executive"</span>
-                        <i class="fa-solid fa-play"></i>
-                    </button>
-                    <button onclick="runTerminalCmd('eeprom')" class="text-right glass-panel hover:bg-slate-800 border border-slate-700 p-3.5 rounded-xl text-xs font-mono text-cyan-400 transition flex items-center justify-between">
-                        <span>./chipless_bs --verify-security</span>
-                        <i class="fa-solid fa-play"></i>
-                    </button>
-                    <button onclick="runTerminalCmd('tree')" class="text-right glass-panel hover:bg-slate-800 border border-slate-700 p-3.5 rounded-xl text-xs font-mono text-purple-400 transition flex items-center justify-between">
-                        <span>./lab_diagnostics --check-tools</span>
-                        <i class="fa-solid fa-play"></i>
-                    </button>
-                </div>
-            </div>
-
-            <div class="lg:col-span-8">
-                <div class="bg-slate-950 rounded-2xl border border-slate-800 shadow-2xl overflow-hidden font-mono text-xs sm:text-sm" dir="ltr">
-                    <div class="bg-slate-900 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
-                        <div class="flex gap-2">
-                            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-                            <span class="w-3 h-3 rounded-full bg-amber-500"></span>
-                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                        </div>
-                        <span class="text-slate-400 text-xs">bassel@bstech-hub:~ (PowerShell / Bash Core)</span>
-                    </div>
-                    <div id="terminal-output" class="p-6 space-y-2 text-slate-300 min-h-[250px] max-h-[320px] overflow-y-auto leading-relaxed">
-                        <p><span class="accent-text">bassel@bstech-hub:~$</span> ./system_status --all</p>
-                        <p class="text-slate-400">[INFO] Initializing BS.Tech Central Ecosystem Hub v3.0...</p>
-                        <p class="accent-text">[OK] Engineer: Bassel Mohammed Al-Ahmad (Senior IT Support Specialist)</p>
-                        <p class="text-cyan-400">[OK] Single-Page Interactive Architecture: Active & Verified</p>
-                        <p class="text-amber-400">[TIP] Click any command button to execute live diagnostic queries.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Integrated Smart Remote Support Form (AnyDesk + Cost Estimator) -->
-    <section id="remote-support" class="py-16 px-4 sm:px-6 max-w-7xl mx-auto no-print">
-        <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-slate-800">
-            <div class="grid lg:grid-cols-12 gap-10 items-center">
-                
-                <div class="lg:col-span-5 space-y-5">
-                    <span class="accent-text font-mono text-xs uppercase tracking-widest block">
-                        <i class="fa-solid fa-satellite-dish ml-1"></i> BS.TECH REMOTE LAB
-                    </span>
-                    <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
-                        حجز جلسة دعم فوري عبر <span class="accent-text">AnyDesk</span>
-                    </h2>
-                    <p class="text-slate-300 text-sm leading-relaxed">
-                        أرسل تفاصيل العطل ورقم اتصال AnyDesk مباشرة إلى واتساب بنقرة واحدة، أو تواصل مهنياً لفرص العمل والاستشارات الهندسية.
-                    </p>
-
-                    <div class="bg-slate-950/80 p-5 rounded-2xl border border-slate-800 space-y-3 text-xs text-slate-300">
-                        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-                            <span class="text-slate-400">رقم التواصل المباشر:</span>
-                            <span class="font-mono font-bold text-white" dir="ltr">+963 931 677 458</span>
-                        </div>
-                        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-                            <span class="text-slate-400">نطاق الخدمة:</span>
-                            <span class="font-bold accent-text">عن بعد (عالمي) / ميداني (دمشق)</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-slate-400">برنامج الاتصال المعتمد:</span>
-                            <a href="https://anydesk.com/en/downloads/windows" target="_blank" class="text-cyan-400 hover:underline font-bold flex items-center gap-1">
-                                تحميل AnyDesk <i class="fa-solid fa-download"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-7">
-                    <form onsubmit="sendToWhatsApp(event)" class="bg-slate-950/90 p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-4">
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-300 mb-2">الاسم / الجهة <span class="text-rose-500">*</span></label>
-                                <input type="text" id="clientName" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500" placeholder="مثال: شركة الأفق / اسمك الكريم">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-300 mb-2 flex justify-between">
-                                    <span>رقم AnyDesk <span class="text-rose-500">*</span></span>
-                                    <span class="font-mono text-[10px] accent-text">9-10 Digits</span>
-                                </label>
-                                <input type="number" id="anydeskId" required min="100000000" max="9999999999" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white font-mono text-center tracking-widest focus:outline-none focus:border-emerald-500" placeholder="123 456 789">
-                            </div>
-                        </div>
-
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-300 mb-2">نوع الجهاز</label>
-                                <select id="deviceType" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500">
-                                    <option value="لابتوب (Laptop)">لابتوب (Laptop)</option>
-                                    <option value="حاسوب مكتبي (Desktop)">حاسوب مكتبي (Desktop)</option>
-                                    <option value="طابعة (Epson / Canon / HP / Brother)">طابعة (Epson / Canon / HP / Brother)</option>
-                                    <option value="جهاز بصمة / شبكة">جهاز بصمة / شبكة</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-300 mb-2">تصنيف الخدمة المطلوبة</label>
-                                <select id="issueCategory" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500">
-                                    <option value="تصفير وتعديل فيرموير طابعة (Chipless)">تصفير وتعديل فيرموير طابعة (Chipless)</option>
-                                    <option value="إصلاح أعطال نظام Windows والبرمجيات">إصلاح أعطال نظام Windows والبرمجيات</option>
-                                    <option value="تعريفات وربط شبكي وطابعات">تعريفات وربط شبكي وطابعات</option>
-                                    <option value="حجز موعد صيانة هاردوير / بوردات">حجز موعد صيانة هاردوير / بوردات</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-slate-300 mb-2">وصف مختصر للمشكلة (اختياري)</label>
-                            <textarea id="issueDetails" rows="2" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500" placeholder="مثال: موديل الطابعة أو رمز الخطأ الظاهر على الشاشة..."></textarea>
-                        </div>
-
-                        <button type="submit" class="w-full accent-bg text-slate-950 font-black text-sm py-4 rounded-xl transition flex items-center justify-center gap-2 shadow-lg hover:opacity-90">
-                            <i class="fa-brands fa-whatsapp text-xl"></i> إرسال بطاقة التشخيص وبدء الجلسة عبر واتساب
-                        </button>
-                    </form>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Project Architecture Modal -->
-    <div id="project-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 no-print">
-        <div class="glass-panel max-w-2xl w-full rounded-3xl border border-slate-700 p-6 sm:p-8 space-y-5 relative">
-            <button onclick="closeProjectModal()" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="flex items-center gap-3">
-                <span id="modal-badge" class="text-xs font-mono px-3 py-1 rounded-full accent-badge"></span>
-                <span id="modal-status" class="text-xs font-mono text-slate-400"></span>
-            </div>
-            <h3 id="modal-title" class="text-2xl font-black text-white"></h3>
-            <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed"></p>
-            <div class="bg-slate-950/90 p-4 rounded-2xl border border-slate-800">
-                <span class="text-xs font-mono text-cyan-400 block mb-2">المواصفات الهندسية والمعمارية المطبقة:</span>
-                <ul id="modal-specs" class="space-y-1.5 text-xs text-slate-300 list-disc list-inside"></ul>
-            </div>
-            <div class="flex flex-wrap gap-3 pt-2">
-                <a href="#remote-support" onclick="closeProjectModal()" class="accent-bg text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition flex items-center gap-2">
-                    <i class="fa-brands fa-whatsapp"></i> طلب الخدمة أو الاستفسار عن المشروع
-                </a>
-                <button onclick="closeProjectModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-5 py-2.5 rounded-xl text-sm transition">
-                    إغلاق المعاينة
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Command Palette Modal (Ctrl + K) -->
-    <div id="cmd-palette" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-start justify-center pt-24 p-4 no-print">
-        <div class="glass-panel max-w-xl w-full rounded-2xl border border-slate-700 overflow-hidden shadow-2xl">
-            <div class="p-4 border-b border-slate-800 flex items-center gap-3">
-                <i class="fa-solid fa-magnifying-glass accent-text"></i>
-                <input id="cmd-input" type="text" oninput="filterCommands(this.value)" placeholder="ابحث عن مشروع، مهارة، أو تغيير السمة..." class="w-full bg-transparent text-white text-sm focus:outline-none">
-                <button onclick="toggleCommandPalette()" class="text-xs font-mono text-slate-400 bg-slate-900 px-2 py-1 rounded">ESC</button>
-            </div>
-            <div id="cmd-list" class="p-2 max-h-72 overflow-y-auto space-y-1 text-sm"></div>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-800/80 py-8 px-4 text-center text-slate-400 text-xs">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p class="font-bold text-slate-200">باسل محمد الأحمد — البوابة التقنية الرسمية والملف المهني</p>
-            <p class="font-mono">BS.Tech Central Hub Architecture © 2026 | Damascus, Syria</p>
-        </div>
-    </footer>
-
-    <script>
-        // Static Color Map to prevent Tailwind JIT purge bugs
-        const colorStyles = {
-            emerald: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
-            cyan: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30',
-            purple: 'bg-purple-500/10 text-purple-400 border-purple-500/30',
-            amber: 'bg-amber-500/10 text-amber-400 border-amber-500/30'
-        };
-
-        const ecosystemProjects = [
-            {
-                id: 'chipless-bs',
-                title: 'منصة ChiplessBS المؤتمتة',
-                category: 'software',
-                badge: 'C# .NET / AES-256',
-                status: 'Production v2.1',
-                icon: 'fa-microchip',
-                color: 'emerald',
-                summary: 'منظومة برمجية لتفليش وتعديل فيرموير الطابعات بدون شرائح، محمية بنظام ربط العتاد HWID وتشفير AES-256 GCM مع تحقق سحابي عبر KeyAuth API.',
-                specs: [
-                    'واجهة عميل مبنية بلغة C# .NET عالية الأداء',
-                    'حماية مشفرة للدامبات بمعيار AES-256 GCM لمنع التسريب أو الهندسة العكسية',
-                    'ربط الترخيص بمعرف اللوحة والمعالج (HWID Binding) عبر KeyAuth API',
-                    'دعم مباشر لعمليات الـ Recovery وتجاوز أخطاء الـ Firmware لطابعات Epson و Canon'
-                ]
-            },
-            {
-                id: 'black-box',
-                title: 'موسوعة الصندوق الأسود الهندسية',
-                category: 'firmware',
-                badge: 'Hardware & EEPROM Docs',
-                status: 'Active Knowledge Base',
-                icon: 'fa-box-archive',
-                color: 'cyan',
-                summary: 'المرجع التقني الشامل لإجراءات التشخيص الدقيق، خرائط الفولتيات، أوضاع الصيانة (Service Mode)، ومسارات تعديل الـ EEPROM لكبرى العلامات التجارية.',
-                specs: [
-                    'توثيق كامل لمفاتيح الدخول إلى وضع الصيانة (Service Mode) لطابعات Epson, HP, Canon, Brother',
-                    'خرائط فحص الفولتيات ومسارات التغذية على اللوحات المنطقية (Logic Boards)',
-                    'أرشيف دامبات قياسية (Clean Dumps) جاهزة للكتابة عبر مبرمجة CH341A و RT809F',
-                    'بروتوكولات إصلاح أعطال الإقلاع لأجهزة البصمة ZKTeco Xi Face 2000'
-                ]
-            },
-            {
-                id: 'fleet-deploy',
-                title: 'منظومة النشر المؤسسي السريع (150+ Fleet)',
-                category: 'enterprise',
-                badge: 'Sysprep / VHDX / VAMT',
-                status: 'Enterprise Verified',
-                icon: 'fa-server',
-                color: 'purple',
-                summary: 'معمارية متكاملة لأتمتة نشر وتعميم أنظمة Windows 11 Pro وتفعيلها مركزياً على مئات الحواسيب المحمولة والمكتبية بوقت قياسي.',
-                specs: [
-                    'بناء صور أنظمة قياسية معزولة التعريفات عبر Sysprep و Macrium Reflect',
-                    'بيئة صيانة متنقلة Windows 11 Pro 26H2 To Go على ذواكر Type-C فائقة السرعة',
-                    'إدارة وتفعيل التراخيص المؤسسية أوفلاين وأونلاين عبر أداة Microsoft VAMT',
-                    'سكريبتات PowerShell & CMD لتثبيت الحزم الأمنية وضبط السياسات تلقائياً'
-                ]
-            },
-            {
-                id: 'security-awareness',
-                title: 'منصة الوعي الأمني والهندسة الاجتماعية',
-                category: 'enterprise',
-                badge: 'Cybersecurity Lab',
-                status: 'Live Initiative',
-                icon: 'fa-user-shield',
-                color: 'amber',
-                summary: 'مبادرة تقنية تفاعلية لتعليم واختبار الوعي الأمني ضد هجمات الاصطياد (Phishing) والهندسة الاجتماعية وحماية بيانات المؤسسات.',
-                specs: [
-                    'محاكاة واقعية لسيناريوهات الهندسة الاجتماعية لتحصين الموظفين والمستخدمين',
-                    'إرشادات عملية لتأمين الحسابات وتطبيق المصادقة المتعددة وتشفير الاتصالات',
-                    'تطبيق مبادئ أمن البيانات المكتسبة من التدريب التخصصي المكثف (أيار 2026)'
-                ]
-            },
-            {
-                id: 'local-ai-agent',
-                title: 'وكيل الذكاء الاصطناعي المحلي للتشخيص',
-                category: 'software',
-                badge: 'Ollama / Llama 3 / RAG',
-                status: 'R&D Lab',
-                icon: 'fa-brain',
-                color: 'emerald',
-                summary: 'معمارية وكيل ذكي يعمل محلياً بالكامل (Local-First) دون إنترنت لتحليل أكواد C# واسترجاع حلول أعطال الهاردوير من قاعدة البيانات الخاصة.',
-                specs: [
-                    'تشغيل نماذج Llama 3 محلياً عبر محرك Ollama لضمان الخصوصية المطلقة للبيانات',
-                    'ربط بقاعدة بيانات متجهة (Vector Embeddings) لمرجع الصندوق الأسود التقني',
-                    'مساندة فورية في كتابة وتدقيق سكريبتات PowerShell وتحليل سجلات الأعطال'
-                ]
-            },
-            {
-                id: 'bstech-remote',
-                title: 'بوابة BS.Tech للدعم الفوري عن بعد',
-                category: 'software',
-                badge: 'AnyDesk / Client Portal',
-                status: 'Commercial Service',
-                icon: 'fa-headset',
-                color: 'cyan',
-                summary: 'واجهة خدمة العملاء المخصصة لحجز جلسات الصيانة البرمجية عن بعد عبر AnyDesk وتنسيق مواعيد الصيانة الميدانية للهاردوير.',
-                specs: [
-                    'نظام توجيه مباشر لطلبات الصيانة إلى واتساب مع توصيف العطل المبدئي',
-                    'تحقق تلقائي من صحة رقم AnyDesk قبل الإرسال',
-                    'قائمة خدمات واضحة تشمل تصفير الطابعات، إصلاح الأنظمة، وحل مشاكل الشبكات'
-                ]
-            }
-        ];
-
-        function renderHub(filter = 'all') {
-            const grid = document.getElementById('ecosystem-grid');
-            const filtered = filter === 'all' ? ecosystemProjects : ecosystemProjects.filter(p => p.category === filter);
-            
-            grid.innerHTML = filtered.map(p => `
-                <div onclick="openProjectModal('${p.id}')" class="cursor-pointer bg-slate-950/85 rounded-2xl p-6 border border-slate-800 card-hover flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-center mb-4">
-                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full border ${colorStyles[p.color]}">
-                                ${p.badge}
-                            </span>
-                            <i class="fa-solid ${p.icon} text-slate-400 text-lg"></i>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-2">${p.title}</h3>
-                        <p class="text-slate-400 text-xs leading-relaxed mb-5">${p.summary}</p>
-                    </div>
-                    <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
-                        <span class="text-xs font-semibold accent-text flex items-center gap-1.5">
-                            <i class="fa-solid fa-layer-group"></i> استعراض المعمارية والمواصفات
-                        </span>
-                        <i class="fa-solid fa-expand text-xs text-slate-500"></i>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function filterHub(category, btnEl) {
-            document.querySelectorAll('.hub-filter-btn').forEach(btn => {
-                btn.className = 'hub-filter-btn bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 px-4 py-2 rounded-xl text-xs transition';
-            });
-            btnEl.className = 'hub-filter-btn accent-bg text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition';
-            renderHub(category);
-        }
-
-        function openProjectModal(id) {
-            const p = ecosystemProjects.find(item => item.id === id);
-            if (!p) return;
-            document.getElementById('modal-badge').textContent = p.badge;
-            document.getElementById('modal-status').textContent = p.status;
-            document.getElementById('modal-title').textContent = p.title;
-            document.getElementById('modal-desc').textContent = p.summary;
-            document.getElementById('modal-specs').innerHTML = p.specs.map(s => `<li>${s}</li>`).join('');
-            document.getElementById('project-modal').classList.remove('hidden');
-        }
-
-        function closeProjectModal() {
-            document.getElementById('project-modal').classList.add('hidden');
-        }
-
-        function setTheme(themeName) {
-            if (themeName === 'cyber') {
-                document.documentElement.removeAttribute('data-theme');
-            } else {
-                document.documentElement.setAttribute('data-theme', themeName);
-            }
-            localStorage.setItem('bstech-theme', themeName);
-        }
-
-        function sendToWhatsApp(event) {
-            event.preventDefault();
-            const name = document.getElementById('clientName').value.trim();
-            const device = document.getElementById('deviceType').value;
-            const category = document.getElementById('issueCategory').value;
-            const anydesk = document.getElementById('anydeskId').value.trim();
-            const details = document.getElementById('issueDetails').value.trim() || 'لم يحدد';
-            const formattedAnydesk = anydesk.match(/.{1,3}/g)?.join(' ') || anydesk;
-
-            const message = `*طلب دعم فني عن بعد (BS.Tech)*\n\n*الاسم/الجهة:* ${name}\n*نوع الجهاز:* ${device}\n*الخدمة المطلوبة:* ${category}\n*رقم AnyDesk:* ${formattedAnydesk}\n\n*التفاصيل:* ${details}`;
-            window.open(`https://wa.me/963931677458?text=${encodeURIComponent(message)}`, '_blank');
-        }
-
-        function runTerminalCmd(type) {
-            const out = document.getElementById('terminal-output');
-            if (type === 'hr') {
-                out.innerHTML = `
-                    <p><span class="accent-text">bassel@bstech-hub:~$</span> ./query_profile --target="HR_Executive"</p>
-                    <p class="text-cyan-400">------------------------------------------------------------</p>
-                    <p class="text-white font-bold">CANDIDATE: Bassel Mohammed Al-Ahmad (Damascus, Syria)</p>
-                    <p class="accent-text">CURRENT ROLE: Senior IT Support @ Ministry of Administrative Development</p>
-                    <p class="text-slate-300">PRIOR LEADERSHIP: 12 Years Head of Maintenance Dept @ Top Print</p>
-                    <p class="text-purple-400">ACADEMIC: Business Administration — Syrian Virtual University (SVU)</p>
-                    <p class="text-cyan-400">------------------------------------------------------------</p>
-                `;
-            } else if (type === 'eeprom') {
-                out.innerHTML = `
-                    <p><span class="accent-text">bassel@bstech-hub:~$</span> ./chipless_bs --verify-security</p>
-                    <p class="text-slate-400">[INIT] Loading ChiplessBS .NET Core Module...</p>
-                    <p class="accent-text">[AUTH] KeyAuth API Handshake: VERIFIED (HWID Bound)</p>
-                    <p class="text-cyan-400">[CRYPTO] Payload Decryption: AES-256-GCM Integrity OK</p>
-                    <p class="text-amber-400">[HARDWARE] Programmer Bus: CH341A / RT809F Ready for SPI Flash</p>
-                `;
-            } else if (type === 'tree') {
-                out.innerHTML = `
-                    <p><span class="accent-text">bassel@bstech-hub:~$</span> ./lab_diagnostics --check-tools</p>
-                    <p class="accent-text">[OK] Multimeter: Pro'sKit MT-1820 Calibrated</p>
-                    <p class="text-cyan-400">[OK] Programmers: CH341A & RT809F Online</p>
-                    <p class="text-purple-400">[OK] Portable OS: Windows 11 Pro 26H2 Type-C Ready</p>
-                    <p class="text-amber-400">[OK] Remote Support Engine: AnyDesk Gateway Active</p>
-                `;
-            }
-        }
-
-        function downloadVCard() {
-            const vcard = [
-                'BEGIN:VCARD',
-                'VERSION:3.0',
-                'FN:باسل محمد الأحمد (Bassel Al-Ahmad)',
-                'N:الأحمد;باسل;محمد;;',
-                'ORG:BS.Tech Engineering / وزارة التنمية الإدارية',
-                'TITLE:Senior IT Support Specialist & Firmware Engineer',
-                'TEL;TYPE=CELL,VOICE:+963931677458',
-                'ADR;TYPE=WORK:;;دمشق;دمشق;;سوريا;',
-                'URL:https://basselalahmad.github.io/',
-                'END:VCARD'
-            ].join('\n');
-
-            const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Bassel_Alahmad_Contact.vcf';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-
-        const quickCommands = [
-            { label: 'تفعيل السمة الزرقاء المؤسسية (Royal Blue)', icon: 'fa-palette', action: () => setTheme('royal') },
-            { label: 'تفعيل السمة الذهبية التنفيذية (Executive Gold)', icon: 'fa-crown', action: () => setTheme('gold') },
-            { label: 'تفعيل السمة الخضراء السيبرانية (Cyber Emerald)', icon: 'fa-microchip', action: () => setTheme('cyber') },
-            { label: 'طباعة السيرة الذاتية أو حفظها كملف PDF (خاص بالـ HR)', icon: 'fa-file-pdf', action: () => window.print() },
-            { label: 'تنزيل بطاقة الاتصال الرقمية (vCard)', icon: 'fa-address-card', action: () => downloadVCard() },
-            { label: 'حجز جلسة دعم فني عبر AnyDesk', icon: 'fa-headset', action: () => location.href = '#remote-support' }
-        ];
-
-        function toggleCommandPalette() {
-            const modal = document.getElementById('cmd-palette');
-            modal.classList.toggle('hidden');
-            if (!modal.classList.contains('hidden')) {
-                document.getElementById('cmd-input').value = '';
-                filterCommands('');
-                document.getElementById('cmd-input').focus();
-            }
-        }
-
-        function filterCommands(q) {
-            const list = document.getElementById('cmd-list');
-            const matches = quickCommands.filter(c => c.label.toLowerCase().includes(q.toLowerCase()));
-            list.innerHTML = matches.map((c, idx) => `
-                <button onclick="executeCommand(${idx})" class="w-full text-right px-4 py-3 rounded-xl hover:bg-slate-800/90 text-slate-200 flex items-center justify-between transition">
-                    <span class="flex items-center gap-3">
-                        <i class="fa-solid ${c.icon} accent-text"></i>
-                        <span>${c.label}</span>
-                    </span>
-                    <i class="fa-solid fa-arrow-left text-xs text-slate-500"></i>
-                </button>
-            `).join('');
-        }
-
-        function executeCommand(index) {
-            toggleCommandPalette();
-            quickCommands[index].action();
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-                e.preventDefault();
-                toggleCommandPalette();
-            } else if (e.key === 'Escape') {
-                document.getElementById('cmd-palette').classList.add('hidden');
-                closeProjectModal();
-            }
-        });
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('bstech-theme');
-            if (savedTheme) setTheme(savedTheme);
-            renderHub('all');
-        });
-    </script>
 </body>
 </html>
